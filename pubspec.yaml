@@ -1,0 +1,51 @@
+name: vitapulse
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # ไอคอนแบบ iOS
+  cupertino_icons: ^1.0.8
+
+  # ตัวช่วยจัดการโค้ดที่เกี่ยวข้องกับ HTTP
+  http: ^1.2.1
+
+  # สำหรับการแสดงผล SVG
+  flutter_svg: ^2.0.10+1
+
+  # สำหรับการเปิด URL และแอปพลิเคชันภายนอก (เช่น โทรศัพท์, เว็บ)
+  url_launcher: ^6.1.10
+
+  # จัดการสถานะของแอปพลิเคชัน
+  provider: ^6.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/pdf/
+  
+  # เพิ่มฟอนต์ (Fonts)
+  # font family 'Kanit' ที่คุณเคยระบุไว้
+  # fonts:
+  #   - family: Kanit
+  #     fonts:
+  #       - asset: assets/fonts/Kanit-Regular.ttf
+  #       - asset: assets/fonts/Kanit-Bold.ttf
+  #         weight: 700
+  #       - asset: assets/fonts/Kanit-Italic.ttf
+  #         style: italic
