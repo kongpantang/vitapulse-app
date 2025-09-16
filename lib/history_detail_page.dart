@@ -30,15 +30,9 @@ class HistoryDetailPage extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             _buildInfoCard(
-              title: 'ผลการวินิจฉัย',
+              title: 'ผลการวินิจฉัยและคำแนะนำ',
               content: diagnosisData['diagnosis']!,
-              color: Colors.pink.shade50,
-            ),
-            const SizedBox(height: 16),
-            _buildInfoCard(
-              title: 'คำแนะนำสุขภาพ',
-              content: diagnosisData['advice']!,
-              color: Colors.blue.shade50,
+              color: Colors.blue.shade50, // ปรับสีให้เข้ากัน
             ),
           ],
         ),
@@ -77,10 +71,14 @@ class HistoryDetailPage extends StatelessWidget {
               color: Colors.black87,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 12), // เพิ่มระยะห่างเล็กน้อย
           Text(
             content,
-            style: const TextStyle(fontSize: 16, color: Colors.black54),
+            style: const TextStyle(
+              fontSize: 18, // ตัวอักษร 18
+              color: Colors.black54,
+              height: 1.6, //  เพิ่มระยะห่างบรรทัดให้อ่านง่าย
+            ),
           ),
         ],
       ),

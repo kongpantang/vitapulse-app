@@ -1,7 +1,5 @@
-import 'dart:async';
+import 'dart:async'; // Import เพื่อใช้ Timer
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
-//import 'package:vitapulse/menu.dart';
 
 class EmergencyPage extends StatefulWidget {
   const EmergencyPage({super.key});
@@ -14,6 +12,7 @@ class _EmergencyPageState extends State<EmergencyPage> {
   int _countdown = 5;
   Timer? _timer;
   bool _isBlinking = false;
+  bool _showPhoneIcon = false;
 
   @override
   void initState() {
@@ -23,7 +22,7 @@ class _EmergencyPageState extends State<EmergencyPage> {
 
   @override
   void dispose() {
-    _timer?.cancel();
+    _timer?.cancel(); // ยกเลิก Timer เมื่อออกจากหน้านี้
     super.dispose();
   }
 
@@ -31,8 +30,10 @@ class _EmergencyPageState extends State<EmergencyPage> {
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (_countdown == 0) {
         _timer?.cancel();
+        setState(() {
+          _showPhoneIcon = true;
+        });
         _startBlinking();
-        _makePhoneCall();
       } else {
         setState(() {
           _countdown--;
@@ -49,25 +50,9 @@ class _EmergencyPageState extends State<EmergencyPage> {
     });
   }
 
-  void _makePhoneCall() async {
-    const String phoneNumber = 'tel:1669';
-    if (await canLaunchUrl(Uri.parse(phoneNumber))) {
-      await launchUrl(Uri.parse(phoneNumber));
-    } else {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('ไม่สามารถเปิดแอปโทรศัพท์ได้')),
-        );
-      }
-    }
-    if (mounted) {
-      Navigator.pushReplacementNamed(context, '/menu');
-    }
-  }
-
-  void _cancelCall() {
-    _timer?.cancel();
-    Navigator.pushReplacementNamed(context, '/menu');
+  void _cancelAction() {
+    _timer?.cancel(); // ยกเลิก Timer
+    Navigator.pushReplacementNamed(context, '/menu'); // กลับไปหน้า MenuPage
   }
 
   @override
@@ -81,14 +66,14 @@ class _EmergencyPageState extends State<EmergencyPage> {
             const Text(
               'SOS ฉุกเฉิน',
               style: TextStyle(
-                fontSize: 55,
+                fontSize: 50,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
               ),
             ),
             const SizedBox(height: 50),
 
-            // Display the phone icon or the countdown number
+            // แสดงผล icon หรือตัวเลขนับถอยหลัง
             Container(
               width: 150,
               height: 150,
@@ -105,7 +90,7 @@ class _EmergencyPageState extends State<EmergencyPage> {
                 ],
               ),
               child: Center(
-                child: _countdown > 0
+                child: !_showPhoneIcon
                     ? Text(
                         '$_countdown',
                         style: TextStyle(
@@ -117,18 +102,15 @@ class _EmergencyPageState extends State<EmergencyPage> {
                     : Stack(
                         alignment: Alignment.center,
                         children: [
-                          if (_isBlinking)
-                            Icon(
+                          AnimatedOpacity(
+                            opacity: _isBlinking ? 1.0 : 0.2,
+                            duration: const Duration(milliseconds: 500),
+                            child: Icon(
                               Icons.phone,
                               size: 80,
                               color: Colors.red.shade700,
                             ),
-                          if (!_isBlinking)
-                            Icon(
-                              Icons.phone,
-                              size: 80,
-                              color: Colors.transparent,
-                            ),
+                          ),
                         ],
                       ),
               ),
@@ -136,14 +118,14 @@ class _EmergencyPageState extends State<EmergencyPage> {
             const SizedBox(height: 30),
 
             const Text(
-              'เราจะโทรหาบริการฉุกเฉิน เมื่อสิ้นสุดการนับถอยหลัง',
+              'เรากำลังเตรียมโทรหาบริการฉุกเฉิน...',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 19, color: Colors.white),
+              style: TextStyle(fontSize: 20, color: Colors.white),
             ),
             const SizedBox(height: 80),
 
             IconButton(
-              onPressed: _cancelCall,
+              onPressed: _cancelAction,
               icon: Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
